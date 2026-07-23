@@ -1,0 +1,129 @@
+Node Js qns
+------------
+Explain the event loop in Node.js.
+
+Expected topics:
+
+Call stack
+Callback queue
+Microtask queue
+Promise execution order
+setTimeout vs setImmediate vs process.nextTick
+
+------------------------------------------------
+Difference between
+var
+let
+const
+
+------
+Output-based Question
+
+console.log("A");
+
+setTimeout(() => console.log("B"), 0);
+
+Promise.resolve().then(() => console.log("C"));
+
+console.log("D");
+
+What is Closure?
+
+function counter() {
+  let count = 0;
+
+  return function () {
+    return ++count;
+  };
+}
+
+-------
+Explain:
+Debouncing
+Throttling
+Memoization
+
+
+React Questions
+---------------
+Explain React rendering lifecycle.
+
+Render phase
+Commit phase
+Reconciliation
+
+Difference between
+useEffect()
+useLayoutEffect()
+What causes re-renders?
+const App = () => {
+  const [count, setCount] = useState(0);
+
+  return (
+    <Child />
+  );
+};
+
+
+How React.memo works?
+export default React.memo(Component);
+Difference between
+useMemo
+useCallback
+
+Explain Virtual DOM
+
+How would you optimize a slow React application?
+
+Expected:
+
+React.memo
+useMemo
+useCallback
+Code splitting
+Lazy loading
+Pagination
+Virtualization
+
+Explain Context API limitations.
+
+When would you prefer:
+
+Redux Toolkit
+Zustand
+React Query
+
+What is React Query?
+Benefits:
+
+Caching
+Refetching
+Stale data handling
+
+Explain React Suspense.
+Node.js Questions
+1. Why Node.js is Single Threaded?
+
+Discuss:
+
+Event Loop
+Worker Threads
+Cluster Mode
+
+Difference between:
+process.nextTick()
+setImmediate()
+setTimeout()
+
+Streams in Node.js
+
+Types:
+
+Readable
+Writable
+Duplex
+Transform
+
+Example:
+
+fs.createReadStream()

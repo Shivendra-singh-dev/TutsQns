@@ -1,0 +1,116 @@
+MYSQL q&n
+* Atomicity
+* Consistency
+* Isolation
+* Durability
+
+**27. How to start and commit a transaction?**
+
+```sql
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+COMMIT;
+```
+
+**28. What is ROLLBACK?**
+It undoes changes made in the current transaction.
+
+**29. What is the difference between NOW() and CURRENT_TIMESTAMP()?**
+They are equivalent; both return the current date and time.
+
+**30. What is the difference between DATE, DATETIME, and TIMESTAMP?**
+
+* DATE → only date
+* DATETIME → date + time
+* TIMESTAMP → date + time (stored in UTC)
+
+**31. What are user-defined functions (UDF)?**
+Custom functions that can be written in C/C++ and loaded into MySQL.
+
+**32. What is a subquery?**
+A query nested inside another query.
+
+**33. What is a correlated subquery?**
+A subquery that depends on the outer query for its values.
+
+**34. What is a temporary table?**
+A table that exists only during a session.
+`CREATE TEMPORARY TABLE temp_table (...);`
+
+**35. **
+
+
+
+**36. What is the purpose of EXPLAIN?**
+Shows how MySQL executes a query (useful for optimization).
+
+**37. What is query caching?**
+MySQL caches the result of SELECT queries for reuse.
+
+**38. What is a clustered index?**
+InnoDB’s primary key — data is stored in the order of the key.
+
+**39. What is a non-clustered index?**
+Stores a separate index structure pointing to the actual data.
+
+**40. What is the difference between IFNULL() and COALESCE()?**
+
+* `IFNULL(expr1, expr2)` → returns expr2 if expr1 is NULL.
+* `COALESCE()` → returns first non-NULL value in a list.
+
+---
+
+## 🔹 **Section 3: Expert Level (41–50)**
+
+**41. How do you handle deadlocks in MySQL?**
+Use smaller transactions, consistent access order, and retry logic.
+
+**42. What is replication in MySQL?**
+Copying data from one server (master) to another (slave) for redundancy or load balancing.
+
+**43. Types of replication?**
+
+* Asynchronous
+* Semi-synchronous
+* Group replication
+
+**44. What is partitioning?**
+Splitting a large table into smaller, more manageable parts for performance.
+
+**45. What are the different types of partitioning?**
+
+* RANGE
+* LIST
+* HASH
+* KEY
+
+**46. What is the difference between logical and physical backup?**
+
+* Logical → exported as SQL (`mysqldump`)
+* Physical → copy of data files (`mysqlhotcopy`, filesystem snapshot)
+
+**47. How do you secure a MySQL database?**
+
+* Use strong passwords
+* Grant minimum privileges
+* Enable SSL
+* Keep backups
+* Update MySQL regularly
+
+**48. What is performance_schema?**
+A feature in MySQL for monitoring server performance metrics.
+
+**49. How do you find slow queries?**
+Enable and inspect the **slow query log**.
+
+**50. What are common MySQL performance bottlenecks?**
+
+* Missing indexes
+* Too many joins
+* Large tables without partitioning
+* Subqueries in loops
+* Improper caching
+
+---
+
+Would you like me to make a **PDF version** of these 50 MySQL interview Q&As (formatted neatly for printing or sharing)?

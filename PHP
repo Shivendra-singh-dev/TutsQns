@@ -1,0 +1,494 @@
+PHP 
+---
+
+## 🔹 PHP Interview Questions & Answers (5 Years Experience)
+
+### 1. What are the main differences between PHP 5 and PHP 7?
+
+**Answer:**
+
+* PHP 7 is faster (up to 2x performance boost).
+* Scalar type hints & return type declarations added.
+* Null coalescing operator (`??`).
+* Spaceship operator (`<=>`).
+* Anonymous classes.
+* Removed old/unsupported extensions like `mysql_*`.
+
+---
+
+### 2. What is the difference between `include`, `require`, `include_once`, and `require_once`?
+
+**Answer:**
+
+* `include`: Emits a warning if file not found, script continues.
+* `require`: Emits a fatal error if file not found, script stops.
+* `include_once` / `require_once`: Same as above but prevent multiple inclusions of the same file.
+
+---
+
+### 3. What is the difference between `==` and `===` in PHP?
+
+**Answer:**
+
+* `==`: Compares values only (type juggling).
+* `===`: Compares values *and* types (strict comparison).
+
+---
+
+### 4. What are Traits in PHP?
+
+**Answer:**
+Traits allow code reusability in single inheritance languages.
+They let you include methods into classes without inheritance.
+
+```php
+trait Logger {
+    public function log($msg) {
+        echo $msg;
+    }
+}
+class User {
+    use Logger;
+}
+```
+
+---
+
+### 5. What is the difference between `abstract` class and `interface`?
+
+**Answer:**
+
+* **Abstract class:** Can have abstract & concrete methods, variables, and constructors.
+* **Interface:** Only method declarations (no properties), must be implemented by classes.
+* PHP 8 allows interfaces to have constants and abstract methods with return types.
+
+---
+
+### 6. What is the difference between `public`, `protected`, and `private` access modifiers?
+
+**Answer:**
+
+* `public`: Accessible anywhere.
+* `protected`: Accessible in class and child classes.
+* `private`: Accessible only inside the same class.
+
+---
+
+### 7. Explain dependency injection in PHP.
+
+**Answer:**
+Dependency injection is providing required dependencies via constructor or setter instead of creating them inside the class. It improves testability and reduces coupling.
+
+---
+
+### 8. How does PHP handle session management?
+
+**Answer:**
+
+* Uses a session ID (by default stored in a cookie `PHPSESSID`).
+* Session data stored on server (usually in `/tmp`).
+* Can change storage mechanism using `session_set_save_handler()`.
+
+---
+
+### 9. What are PHP magic methods? Name some examples.
+
+**Answer:**
+Special methods prefixed with `__` that are triggered automatically. Examples:
+
+* `__construct()` → constructor.
+* `__destruct()` → destructor.
+* `__get()` / `__set()` → property overloading.
+* `__call()` → method overloading.
+* `__toString()` → string conversion.
+
+---
+
+### 10. Difference between `unset()`, `null`, and `empty()` in PHP?
+
+**Answer:**
+
+* `unset($var)`: Destroys variable.
+* `$var = null`: Assigns null to variable (variable still exists).
+* `empty($var)`: Checks if variable is empty (`0`, `""`, `null`, `false`).
+
+---
+
+### 11. What are Namespaces in PHP?
+
+**Answer:**
+Namespaces help avoid class/function name collisions by grouping code.
+
+```php
+namespace App\Controllers;
+class User {}
+```
+
+Usage:
+
+```php
+use App\Controllers\User;
+```
+
+---
+
+### 12. Explain Composer in PHP.
+
+**Answer:**
+Composer is a dependency manager.
+
+* Handles package installation (`composer install`).
+* Autoloads classes via `vendor/autoload.php`.
+* Uses `composer.json` for package definitions.
+
+---
+
+### 13. What is PDO in PHP and why use it?
+
+**Answer:**
+PDO (PHP Data Objects) is a database abstraction layer.
+Advantages:
+
+* Works with multiple DBs (MySQL, PostgreSQL, SQLite).
+* Prepared statements for security.
+* Error handling via exceptions.
+
+---
+
+### 14. What are PHP design patterns you’ve used?
+
+**Answer:**
+Common ones:
+
+* Singleton → One instance of a class.
+* Factory → Object creation.
+* MVC → Separation of concerns.
+* Observer → Event handling.
+* Strategy → Switchable algorithms.
+
+---
+
+### 15. How do you prevent SQL injection in PHP?
+
+**Answer:**
+
+* Use **prepared statements** with PDO/MySQLi.
+* Example:
+
+```php
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id = :id");
+$stmt->execute(['id' => $id]);
+```
+
+* Avoid string concatenation in queries.
+
+---
+
+### 16. What is the difference between `GET` and `POST` in PHP?
+
+**Answer:**
+
+* `GET`: Data appended in URL, limited size (~2KB), not secure.
+* `POST`: Data sent in request body, larger data, more secure for sensitive info.
+
+---
+
+### 17. What are PHP Error levels?
+
+**Answer:**
+
+* `E_ERROR`, `E_WARNING`, `E_NOTICE`.
+* `E_PARSE` (compile-time error).
+* `E_ALL` (all errors).
+* Can control using `error_reporting(E_ALL)`.
+
+---
+
+### 18. What are Generators in PHP?
+
+**Answer:**
+Generators allow iteration without building arrays in memory.
+
+```php
+function numbers() {
+    for ($i = 0; $i < 5; $i++) {
+        yield $i;
+    }
+}
+foreach (numbers() as $num) {
+    echo $num;
+}
+```
+
+Efficient for large datasets.
+
+---
+
+### 19. How does PHP handle type hinting?
+
+**Answer:**
+
+* PHP 7+: Scalar type hints (`int`, `string`, `bool`).
+* Return type declarations.
+* PHP 8+: Union types, `mixed`, `static`, `never`.
+
+---
+
+### 20. How do you handle file uploads securely in PHP?
+
+**Answer:**
+
+* Use `$_FILES`.
+* Validate file type (`mime_content_type()`).
+* Limit file size.
+* Store outside public root if possible.
+* Rename files to avoid overwriting.
+
+```php
+move_uploaded_file($_FILES['file']['tmp_name'], $target);
+```
+
+---
+
+Perfect 👌 — let’s go through **core Object-Oriented Programming (OOP) concepts in PHP** with **clear explanations + code examples** for each.
+
+---
+
+# 🧩 OOP Concepts in PHP — With Examples
+
+---
+
+## 1️⃣ Class and Object
+
+A **class** is a blueprint, and an **object** is an instance of that class.
+
+```php
+<?php
+class Car {
+    public $brand;
+
+    public function setBrand($brand) {
+        $this->brand = $brand;
+    }
+
+    public function getBrand() {
+        return $this->brand;
+    }
+}
+
+$car1 = new Car();
+$car1->setBrand("BMW");
+echo $car1->getBrand(); // Output: BMW
+?>
+```
+
+---
+
+## 2️⃣ Inheritance
+
+Inheritance allows one class (child) to use the properties and methods of another class (parent).
+
+```php
+<?php
+class Vehicle {
+    public $brand;
+
+    public function honk() {
+        echo "Beep Beep!";
+    }
+}
+
+class Car extends Vehicle {
+    public $model;
+
+    public function setCar($brand, $model) {
+        $this->brand = $brand;
+        $this->model = $model;
+    }
+
+    public function getCar() {
+        echo "Brand: $this->brand, Model: $this->model";
+    }
+}
+
+$car1 = new Car();
+$car1->setCar("Toyota", "Camry");
+$car1->honk();   // From parent class
+$car1->getCar(); // From child class
+?>
+```
+
+---
+
+## 3️⃣ Polymorphism
+
+Polymorphism means **many forms** — the same method name behaves differently in different classes.
+
+```php
+<?php
+class Animal {
+    public function makeSound() {
+        echo "Some sound";
+    }
+}
+
+class Dog extends Animal {
+    public function makeSound() {
+        echo "Bark!";
+    }
+}
+
+class Cat extends Animal {
+    public function makeSound() {
+        echo "Meow!";
+    }
+}
+
+$animals = [new Dog(), new Cat(), new Animal()];
+
+foreach ($animals as $a) {
+    $a->makeSound();
+    echo "<br>";
+}
+?>
+```
+
+**Output:**
+
+```
+Bark!
+Meow!
+Some sound
+```
+
+---
+
+## 4️⃣ Encapsulation
+
+Encapsulation means **protecting data** by making properties private or protected and using getters/setters.
+
+```php
+<?php
+class BankAccount {
+    private $balance = 0;
+
+    public function deposit($amount) {
+        $this->balance += $amount;
+    }
+
+    public function getBalance() {
+        return $this->balance;
+    }
+}
+
+$account = new BankAccount();
+$account->deposit(1000);
+// $account->balance = 99999; ❌ Not allowed (private)
+echo "Balance: " . $account->getBalance();
+?>
+```
+
+---
+
+## 5️⃣ Abstraction
+
+Abstraction hides implementation details and shows only the **necessary features**.
+
+```php
+<?php
+abstract class Shape {
+    abstract public function area();
+}
+
+class Rectangle extends Shape {
+    private $width, $height;
+
+    public function __construct($width, $height) {
+        $this->width = $width;
+        $this->height = $height;
+    }
+
+    public function area() {
+        return $this->width * $this->height;
+    }
+}
+
+$rect = new Rectangle(5, 10);
+echo "Area: " . $rect->area();
+?>
+```
+
+---
+
+## 6️⃣ Interface
+
+Interfaces define **a contract** — any class implementing it must define its methods.
+
+```php
+<?php
+interface Payment {
+    public function pay($amount);
+}
+
+class CreditCardPayment implements Payment {
+    public function pay($amount) {
+        echo "Paid $amount using Credit Card";
+    }
+}
+
+class PaypalPayment implements Payment {
+    public function pay($amount) {
+        echo "Paid $amount using PayPal";
+    }
+}
+
+$payment = new PaypalPayment();
+$payment->pay(500);
+?>
+```
+
+---
+
+## 7️⃣ Traits
+
+Traits let you **reuse code across multiple classes** (like mixins).
+
+```php
+<?php
+trait Logger {
+    public function log($message) {
+        echo "Log: $message<br>";
+    }
+}
+
+class FileManager {
+    use Logger;
+}
+
+class UserManager {
+    use Logger;
+}
+
+$file = new FileManager();
+$user = new UserManager();
+
+$file->log("File saved successfully");
+$user->log("User created successfully");
+?>
+```
+
+---
+
+## 🧠 Summary Table
+
+| Concept           | Description                       | Keyword / Example          |
+| ----------------- | --------------------------------- | -------------------------- |
+| **Class/Object**  | Blueprint and instance            | `class Car {}`             |
+| **Inheritance**   | Child uses parent features        | `extends`                  |
+| **Polymorphism**  | Same method, different behavior   | `makeSound()`              |
+| **Encapsulation** | Protect data with getters/setters | `private`, `public`        |
+| **Abstraction**   | Hide implementation details       | `abstract`                 |
+| **Interface**     | Defines method contracts          | `interface` + `implements` |
+| **Trait**         | Reusable code units               | `use`                      |
+|------------------------------------------------------------------------------------|
+
